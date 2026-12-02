@@ -6,6 +6,7 @@
 
 [![MkDocs](https://img.shields.io/badge/Made%20with-MkDocs-526CFE?logo=materialformkdocs)](https://www.mkdocs.org/)
 [![Material for MkDocs](https://img.shields.io/badge/Material%20for%20MkDocs-526CFE?logo=materialformkdocs)](https://squidfunk.github.io/mkdocs-material/)
+[![Zensical](https://img.shields.io/badge/Also%20builds%20with-Zensical-1a1a2e)](https://zensical.org)
 [![GitHub Pages](https://img.shields.io/badge/View%20on-GitHub%20Pages-blue?logo=github)](https://dmccreary.github.io/stone-arch-collective/)
 [![Claude Code](https://img.shields.io/badge/Built%20with-Claude%20Code-DA7857?logo=anthropic)](https://claude.ai/code)
 
@@ -53,7 +54,8 @@ cd stone-arch-collective
 This project uses MkDocs with the Material theme:
 
 ```bash
-pip install mkdocs mkdocs-material
+pip install mkdocs mkdocs-material   # the established builder
+pip install zensical                 # the new one
 ```
 
 ### Build and Serve Locally
@@ -61,6 +63,8 @@ pip install mkdocs mkdocs-material
 ```bash
 mkdocs build
 mkdocs serve
+# or: zensical build -s
+# or: zensical serve
 ```
 
 Then open `http://127.0.0.1:8000/stone-arch-collective/` in your browser.
@@ -114,6 +118,7 @@ the maintainer before reusing any assets from this repository.
 
 - **[MkDocs](https://www.mkdocs.org/)** — static site generator
 - **[Material for MkDocs](https://squidfunk.github.io/mkdocs-material/)** — theme
+- **[Zensical](https://zensical.org)** — the Rust-based successor to MkDocs, built by the Material for MkDocs team, which this project also builds with
 - **[Claude Code](https://claude.ai/code)** by Anthropic — used to design and rebuild the logo as a scalable vector, and to build this site
 - **[GitHub Pages](https://pages.github.com/)** — hosting
 
