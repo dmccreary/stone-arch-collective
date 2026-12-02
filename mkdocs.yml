@@ -5,15 +5,16 @@ repo_url: https://github.com/dmccreary/stone-arch-collective
 repo_name: dmccreary/stone-arch-collective
 edit_uri: edit/main/docs/
 
-# Hooks -- loaded as raw Python modules, not plugins (avoids name collisions).
-# `plugins/social_override.py` overrides og:image and twitter:image with the
-# page's `image:` frontmatter value when present. Pages without `image:` are
-# untouched -- mkdocs-material's default meta tags pass through.
+# MkDocs-only guard: warns if this site is previewed with `mkdocs serve`
+# instead of `zensical serve` (see hooks/mkdocs_serve_warning.py). Zensical
+# never loads `hooks:` entries, so this is silently skipped there.
 hooks:
-  - plugins/social_override.py
+  - hooks/mkdocs_serve_warning.py
 
 theme:
   name: material
+  custom_dir: overrides
+  variant: classic
   logo: img/logo.svg
   favicon: img/favicon.ico
   icon:

@@ -16,11 +16,14 @@
 ## Overview
 
 This repository holds the public website and brand identity for **Stone Arch
-Collective**, built with MkDocs and the Material theme and deployed via
-GitHub Pages. The site currently consists of a home page and a page telling
-the story behind the Stone Arch Collective mark — what it depicts, why an
-arch, and how the logo itself was rebuilt from a rough raster sketch into a
-precise vector through an AI-assisted design process.
+Collective**, built with the Material theme for MkDocs (also buildable with
+[Zensical](https://github.com/zensical/zensical), the Rust-based successor to
+MkDocs from the Material team — see *Deploy to GitHub Pages* below) and
+deployed via GitHub Pages. The site currently consists of a home page, a page
+telling the story behind the Stone Arch Collective mark — what it depicts,
+why an arch, and how the logo itself was rebuilt from a rough raster sketch
+into a precise vector through an AI-assisted design process — and a media kit
+page with brand assets and usage guidelines.
 
 ## What's Here
 
@@ -28,9 +31,9 @@ This is an early-stage brand site, not yet a full content site.
 
 | Item | Detail |
 |------|--------|
-| Pages | 2 — Home, About the Logo |
+| Pages | 3 — Home, About the Logo, Media Kit |
 | Logo assets | 2 SVGs (current mark + earlier revision), 2 raster PNGs, 1 multi-resolution favicon |
-| Custom tooling | `plugins/social_override.py` — MkDocs hook that sets `og:image` / `twitter:image` from a page's frontmatter |
+| Custom tooling | `overrides/main.html` — theme override that sets `og:image` / `twitter:image` from a page's frontmatter (works under both MkDocs and Zensical) |
 
 The About page documents how the mark was designed: reconstructed from a
 low-resolution sketch into a scalable vector through an iterative,
@@ -64,31 +67,35 @@ Then open `http://127.0.0.1:8000/stone-arch-collective/` in your browser.
 
 ### Deploy to GitHub Pages
 
-```bash
-mkdocs gh-deploy --force
-```
-
-This builds the site and pushes it to the `gh-pages` branch, which GitHub
-Pages serves from.
+Deployment is automated via GitHub Actions
+(`.github/workflows/docs.yml`): every push to `main` builds the site with
+Zensical and publishes it through GitHub Pages' native Actions deployment —
+there is no `gh-deploy`/`gh-pages`-branch step to run by hand.
 
 ## Repository Structure
 
 ```
 stone-arch-collective/
-├── docs/                       # MkDocs source
+├── docs/                       # Site source
 │   ├── index.md                # Home page (logo splash)
 │   ├── about.md                # About the Logo — brand story
+│   ├── media-kit/
+│   │   └── index.md            # Media Kit & Brand Guidelines
 │   ├── css/
 │   │   └── extra.css           # Site styling (logo sizing, etc.)
 │   └── img/
 │       ├── logo.svg            # Primary logo (header + favicon source art)
 │       ├── logo-v1.svg         # Earlier logo revision
-│       ├── low-res-logo.png    # Raster logo (social preview image)
+│       ├── cover.png           # Raster logo (social preview image)
 │       ├── arch-only.png       # Arch mark only, no wordmark (favicon source)
 │       └── favicon.ico         # Multi-resolution browser icon
-├── plugins/
-│   └── social_override.py      # MkDocs hook: sets og:image/twitter:image from page frontmatter
-├── mkdocs.yml                  # Site configuration
+├── overrides/
+│   └── main.html               # Theme override: sets og:image/twitter:image from page frontmatter
+├── hooks/
+│   └── mkdocs_serve_warning.py # MkDocs-only guard: warns when previewed with `mkdocs serve`
+├── .github/workflows/
+│   └── docs.yml                # Builds with Zensical and deploys to GitHub Pages
+├── mkdocs.yml                  # Site configuration (read by both MkDocs and Zensical)
 └── README.md                   # This file
 ```
 

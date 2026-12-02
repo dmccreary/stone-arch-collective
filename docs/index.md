@@ -1,7 +1,7 @@
 ---
 hide:
   - toc
-image: img/low-res-logo.png
+image: img/cover.png
 ---
 
 # Stone Arch Collective
